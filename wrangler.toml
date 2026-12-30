@@ -1,0 +1,30 @@
+# Cloudflare Pages configuration for mencastone.com (project: index-html)
+# This file is the source of truth for the database binding.
+# Production (main branch) uses menca-db; preview branches use menca-preview-db.
+# Secrets (ADMIN_PASSWORD, TURNSTILE_SECRET) are NOT stored here — they stay
+# encrypted in the Cloudflare dashboard.
+
+name = "index-html"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Production + local: the live database
+[[d1_databases]]
+binding = "DB"
+database_name = "menca-db"
+database_id = "4e99b173-cad7-47f9-b70f-8f263b1e3f6f"
+
+# Preview deployments (every branch except main): the test database
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "menca-preview-db"
+database_id = "5dce576e-0d1b-4434-ae9e-56073d1858f2"
+
+# Video storage (R2) — add later, in BOTH places, when you turn it on:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "menca-media"
+#
+# [[env.preview.r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "menca-media-preview"
